@@ -1,4 +1,46 @@
 <style>
+    /* ===== LOGIN PAGE: Force full-page black background ===== */
+    body:has(#moto-login-root),
+    html:has(#moto-login-root) {
+        background-color: #000000 !important;
+    }
+
+    /* Target all Filament layout wrappers on login page */
+    #moto-login-root ~ * { display: none; }
+
+    .fi-layout:has(#moto-login-root),
+    .fi-body:has(#moto-login-root),
+    .fi-main:has(#moto-login-root) {
+        background-color: #000000 !important;
+        background-image: none !important;
+    }
+
+    /* Override Filament's white panel login wrapper */
+    .fi-simple-main,
+    .fi-page-login,
+    .fi-simple-page {
+        background: transparent !important;
+        border: none !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+        max-width: none !important;
+    }
+
+    /* Hide Filament's default background image/decorators on login */
+    .fi-simple-layout {
+        background-color: #000000 !important;
+        background-image: none !important;
+        min-height: 100vh !important;
+    }
+
+    /* Override the outer Filament container background */
+    body .fi-body,
+    body .fi,
+    main.fi-main {
+        background-color: #000000 !important;
+    }
+
+    /* ===== MAIN DASHBOARD STYLES ===== */
     /* MotoVortex Neon Red Dashboard Styles */
     :root {
         --primary-red: #B91C1C;
