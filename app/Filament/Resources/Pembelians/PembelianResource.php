@@ -1,0 +1,73 @@
+<?php
+
+namespace App\Filament\Resources\Pembelians;
+
+use App\Filament\Resources\Pembelians\Pages\CreatePembelian;
+use App\Filament\Resources\Pembelians\Pages\EditPembelian;
+use App\Filament\Resources\Pembelians\Pages\ListPembelians;
+use App\Filament\Resources\Pembelians\Schemas\PembelianForm;
+use App\Filament\Resources\Pembelians\Tables\PembeliansTable;
+use App\Models\Pembelian;
+use BackedEnum;
+use Filament\Resources\Resource;
+use Filament\Schemas\Schema;
+use Filament\Support\Icons\Heroicon;
+use Filament\Tables\Table;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Database\Eloquent\Builder;
+
+class PembelianResource extends Resource
+{
+    protected static ?string $model = Pembelian::class;
+
+    public static function getEloquentQuery(): Builder
+    {
+        $query = parent::getEloquentQuery();
+
+        if (Auth::user()?->role === 'Guest') {
+            return $query->where('user_id', Auth::id());
+        }
+
+        return $query;
+    }
+
+    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
+
+    public static function canEdit($record): bool
+    {
+        // Only Admin can edit pembelian status
+        return auth()->user()?->role === 'Admin';
+    }
+
+    public static function canCreate(): bool
+    {
+        // Disable create from Filament, only via homepage purchase
+        return false;
+    }
+
+    public static function form(Schema $schema): Schema
+    {
+        return PembelianForm::configure($schema);
+    }
+
+    public static function table(Table $table): Table
+    {
+        return PembeliansTable::configure($table);
+    }
+
+    public static function getRelations(): array
+    {
+        return [
+            //
+        ];
+    }
+
+    public static function getPages(): array
+    {
+        return [
+            'index' => ListPembelians::route('/'),
+            'create' => CreatePembelian::route('/create'),
+            'edit' => EditPembelian::route('/{record}/edit'),
+        ];
+    }
+}
